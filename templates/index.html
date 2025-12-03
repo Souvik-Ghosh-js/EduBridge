@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Find Qualified Teachers in Kolkata{% endblock %}
+
+{% block content %}
+    <section class="hero">
+        <div class="container">
+            <h1>Find the Perfect Teacher in Kolkata</h1>
+            <p>Connect with qualified, experienced teachers for all subjects and classes across Kolkata</p>
+            <a href="{{ url_for('search_teachers') }}" class="btn btn-primary">
+                <i class="fas fa-search"></i> Find Teachers Now
+            </a>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <div class="card-grid">
+                <div class="card">
+                    <div style="text-align: center; margin-bottom: 1rem;">
+                        <i class="fas fa-map-marker-alt" style="font-size: 2rem; color: var(--primary-color);"></i>
+                    </div>
+                    <h3 style="text-align: center; margin-bottom: 1rem;">Area-Based Search</h3>
+                    <p>Find teachers in your preferred locations across Kolkata. Search by area, neighborhood, or locality.</p>
+                </div>
+                
+                <div class="card">
+                    <div style="text-align: center; margin-bottom: 1rem;">
+                        <i class="fas fa-graduation-cap" style="font-size: 2rem; color: var(--primary-color);"></i>
+                    </div>
+                    <h3 style="text-align: center; margin-bottom: 1rem;">Qualified Teachers</h3>
+                    <p>All teachers are verified with proper qualifications, experience, and background checks.</p>
+                </div>
+                
+                <div class="card">
+                    <div style="text-align: center; margin-bottom: 1rem;">
+                        <i class="fas fa-filter" style="font-size: 2rem; color: var(--primary-color);"></i>
+                    </div>
+                    <h3 style="text-align: center; margin-bottom: 1rem;">Advanced Filters</h3>
+                    <p>Filter by subject, class, board, experience, and more to find your perfect match.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="margin-top: 4rem;">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 2rem;">How It Works</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                <div style="text-align: center;">
+                    <div style="background: var(--primary-color); color: white; width: 50px; height: 50px; line-height: 50px; border-radius: 50%; margin: 0 auto 1rem; font-weight: bold;">1</div>
+                    <h3>Search</h3>
+                    <p>Use our advanced filters to find teachers matching your requirements</p>
+                </div>
+                
+                <div style="text-align: center;">
+                    <div style="background: var(--primary-color); color: white; width: 50px; height: 50px; line-height: 50px; border-radius: 50%; margin: 0 auto 1rem; font-weight: bold;">2</div>
+                    <h3>Compare</h3>
+                    <p>View detailed profiles, qualifications, and reviews</p>
+                </div>
+                
+                <div style="text-align: center;">
+                    <div style="background: var(--primary-color); color: white; width: 50px; height: 50px; line-height: 50px; border-radius: 50%; margin: 0 auto 1rem; font-weight: bold;">3</div>
+                    <h3>Connect</h3>
+                    <p>Contact teachers directly through provided contact information</p>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

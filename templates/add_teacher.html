@@ -1,0 +1,1103 @@
+{% extends "base.html" %}
+
+{% block title %}Add Teacher | Multi-step Form{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <!-- Progress Bar -->
+    <div class="form-progress">
+        <div class="progress-bar" id="progressBar"></div>
+
+        <div class="progress-step active" id="step1">
+            <div class="step-circle">
+                <span class="step-number">1</span>
+                <i class="fas fa-user step-icon"></i>
+            </div>
+            <div class="step-label">Personal</div>
+        </div>
+
+        <div class="progress-step" id="step2">
+            <div class="step-circle">
+                <span class="step-number">2</span>
+                <i class="fas fa-graduation-cap step-icon"></i>
+            </div>
+            <div class="step-label">Education</div>
+        </div>
+
+        <div class="progress-step" id="step3">
+            <div class="step-circle">
+                <span class="step-number">3</span>
+                <i class="fas fa-chalkboard-teacher step-icon"></i>
+            </div>
+            <div class="step-label">Teaching</div>
+        </div>
+
+        <div class="progress-step" id="step4">
+            <div class="step-circle">
+                <span class="step-number">4</span>
+                <i class="fas fa-file-upload step-icon"></i>
+            </div>
+            <div class="step-label">Documents</div>
+        </div>
+
+        <div class="progress-step" id="step5">
+            <div class="step-circle">
+                <span class="step-number">5</span>
+                <i class="fas fa-check-circle step-icon"></i>
+            </div>
+            <div class="step-label">Review</div>
+        </div>
+    </div>
+    <form method="POST" action="{{ url_for('add_teacher') }}" enctype="multipart/form-data" id="teacherForm">
+        <!-- Step 1: Personal Information -->
+        <div class="form-step active" id="step1Content">
+            <div class="step-header">
+                <h3>Personal Information</h3>
+                <p>Enter the teacher's basic personal details</p>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label" for="full_name">
+                        Full Name <span class="required">*</span>
+                    </label>
+                    <input type="text" id="full_name" name="full_name" class="form-control-enhanced" required
+                        placeholder="Enter full name">
+                    <div class="form-error" id="full_name_error"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="age">
+                        Age <span class="required">*</span>
+                    </label>
+                    <input type="number" id="age" name="age" class="form-control-enhanced" required min="18" max="80"
+                        placeholder="e.g., 30">
+                    <div class="form-error" id="age_error"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="gender">
+                        Gender <span class="required">*</span>
+                    </label>
+                    <select id="gender" name="gender" class="form-control-enhanced select-enhanced" required>
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <div class="form-error" id="gender_error"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="phone">
+                        Phone Number <span class="required">*</span>
+                    </label>
+                    <input type="tel" id="phone" name="phone" class="form-control-enhanced" required
+                        placeholder="e.g., +91 9876543210">
+                    <div class="form-error" id="phone_error"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="email">
+                        Email Address <span class="required">*</span>
+                    </label>
+                    <input type="email" id="email" name="email" class="form-control-enhanced" required
+                        placeholder="e.g., teacher@example.com">
+                    <div class="form-error" id="email_error"></div>
+                </div>
+
+                <div class="form-group" style="grid-column: span 2;">
+                    <label class="form-label" for="address">
+                        Complete Address <span class="required">*</span>
+                    </label>
+                    <textarea id="address" name="address" class="form-control-enhanced" rows="3" required
+                        placeholder="Enter complete address including street, city, and pin code"></textarea>
+                    <div class="form-error" id="address_error"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 2: Educational Information -->
+        <div class="form-step" id="step2Content">
+            <div class="step-header">
+                <h3>Educational Background</h3>
+                <p>Provide details about the teacher's education and qualifications</p>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label" for="qualification">Highest Qualification</label>
+                    <select id="qualification" name="qualification" class="form-control-enhanced select-enhanced">
+                        <option value="">Select Qualification</option>
+                        {% for qualification in qualifications %}
+                        <option value="{{ qualification }}">{{ qualification }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="graduation_subject">Graduation Subject</label>
+                    <input type="text" id="graduation_subject" name="graduation_subject" class="form-control-enhanced"
+                        placeholder="e.g., Physics, Mathematics">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="school">School Attended</label>
+                    <input type="text" id="school" name="school" class="form-control-enhanced"
+                        placeholder="Name of school">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="college">College/University</label>
+                    <input type="text" id="college" name="college" class="form-control-enhanced"
+                        placeholder="Name of college or university">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="teachers_board">Teacher's Board Affiliation</label>
+                    <input type="text" id="teachers_board" name="teachers_board" class="form-control-enhanced"
+                        placeholder="e.g., WBCHSE, WBBSE">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="experience_years">
+                        Teaching Experience (Years) <span class="required">*</span>
+                    </label>
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <input type="range" id="experience_slider" min="0" max="50" value="0" style="flex: 1;"
+                            oninput="updateExperienceValue(this.value)">
+                        <input type="number" id="experience_years" name="experience_years" class="form-control-enhanced"
+                            style="width: 100px;" required min="0" max="50">
+                    </div>
+                    <div class="form-error" id="experience_error"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 3: Teaching Preferences -->
+        <div class="form-step" id="step3Content">
+            <div class="step-header">
+                <h3>Teaching Preferences</h3>
+                <p>Specify teaching preferences, subjects, and areas</p>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label" for="preferred_teaching_area">
+                        Preferred Teaching Area <span class="required">*</span>
+                    </label>
+                    <select id="preferred_teaching_area" name="preferred_teaching_area"
+                        class="form-control-enhanced select-enhanced" required>
+                        <option value="">Select Area</option>
+                        <option value="Science">Science</option>
+                        <option value="Mathematics">Mathematics</option>
+                        <option value="Commerce">Commerce</option>
+                        <option value="Arts">Arts</option>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="Languages">Languages</option>
+                        <option value="General">General</option>
+                    </select>
+                    <div class="form-error" id="teaching_area_error"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="preferred_board">
+                        Preferred Board <span class="required">*</span>
+                    </label>
+                    <select id="preferred_board" name="preferred_board" class="form-control-enhanced select-enhanced"
+                        required>
+                        <option value="">Select Board</option>
+                        {% for board in boards %}
+                        <option value="{{ board }}">{{ board }}</option>
+                        {% endfor %}
+                    </select>
+                    <div class="form-error" id="board_error"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="subjects_taught">
+                        Subjects Taught <span class="required">*</span>
+                    </label>
+                    <div class="checkbox-dropdown">
+                        <button type="button" class="checkbox-dropdown-toggle" onclick="toggleSubjectsDropdown()">
+                            Select Subjects
+                        </button>
+                        <div class="checkbox-dropdown-menu" id="subjectsDropdown">
+                            <input type="text" class="checkbox-search" placeholder="Search subjects..."
+                                onkeyup="filterSubjects(this.value)">
+                            <div id="subjectsOptions">
+                                {% for subject in subjects %}
+                                <label class="checkbox-option">
+                                    <input type="checkbox" name="subjects" value="{{ subject }}">
+                                    {{ subject }}
+                                </label>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                    <input type="hidden" id="subjects_taught" name="subjects_taught" required>
+                    <div class="selected-items" id="selectedSubjects"></div>
+                    <div class="form-error" id="subjects_error"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="preferred_classes">
+                        Preferred Classes <span class="required">*</span>
+                    </label>
+                    <div class="checkbox-dropdown">
+                        <button type="button" class="checkbox-dropdown-toggle" onclick="toggleClassesDropdown()">
+                            Select Classes
+                        </button>
+                        <div class="checkbox-dropdown-menu" id="classesDropdown">
+                            <div id="classesOptions">
+                                {% for class in classes %}
+                                <label class="checkbox-option">
+                                    <input type="checkbox" name="classes" value="{{ class }}">
+                                    {{ class }}
+                                </label>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                    <input type="hidden" id="preferred_classes" name="preferred_classes" required>
+                    <div class="selected-items" id="selectedClasses"></div>
+                    <div class="form-error" id="classes_error"></div>
+                </div>
+
+                <div class="form-group" style="grid-column: span 2;">
+                    <label class="form-label">
+                        Teaching Areas in Kolkata <span class="required">*</span>
+                    </label>
+                    <div class="areas-grid" id="areasContainer">
+                        {% for area in areas %}
+                        <label class="area-checkbox">
+                            <input type="checkbox" name="areas" value="{{ area }}" onchange="updateAreasInput()">
+                            {{ area }}
+                        </label>
+                        {% endfor %}
+                    </div>
+                    <input type="hidden" id="areas" name="areas" required>
+                    <div class="selected-items" id="selectedAreas"></div>
+                    <div class="form-error" id="areas_error"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 4: Documents -->
+        <div class="form-step" id="step4Content">
+            <div class="step-header">
+                <h3>Document Upload</h3>
+                <p>Upload required documents (Aadhaar cards)</p>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label">Aadhaar Front (jpg/png, ≤2MB)</label>
+                    <div class="file-upload-enhanced" id="frontUpload">
+                        <div class="file-upload-icon">
+                            <i class="fas fa-id-card"></i>
+                        </div>
+                        <h4>Upload Aadhaar Front</h4>
+                        <p>Drag & drop or click to browse</p>
+                        <input type="file" id="aadhaar_front" name="aadhaar_front" accept=".jpg,.jpeg,.png"
+                            style="display: none;" onchange="handleFileSelect('front', this.files[0])">
+                        <button type="button" class="btn btn-step-prev"
+                            onclick="document.getElementById('aadhaar_front').click()" style="margin-top: 1rem;">
+                            <i class="fas fa-file-upload"></i> Choose File
+                        </button>
+                    </div>
+                    <div id="frontPreview" class="file-preview" style="display: none;">
+                        <img id="frontPreviewImg" src="" alt="Aadhaar Front">
+                        <div class="file-info">
+                            <h4 id="frontFileName"></h4>
+                            <p id="frontFileSize"></p>
+                        </div>
+                        <button type="button" class="file-remove" onclick="removeFile('front')">&times;</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Aadhaar Back (jpg/png, ≤2MB)</label>
+                    <div class="file-upload-enhanced" id="backUpload">
+                        <div class="file-upload-icon">
+                            <i class="fas fa-id-card"></i>
+                        </div>
+                        <h4>Upload Aadhaar Back</h4>
+                        <p>Drag & drop or click to browse</p>
+                        <input type="file" id="aadhaar_back" name="aadhaar_back" accept=".jpg,.jpeg,.png"
+                            style="display: none;" onchange="handleFileSelect('back', this.files[0])">
+                        <button type="button" class="btn btn-step-prev"
+                            onclick="document.getElementById('aadhaar_back').click()" style="margin-top: 1rem;">
+                            <i class="fas fa-file-upload"></i> Choose File
+                        </button>
+                    </div>
+                    <div id="backPreview" class="file-preview" style="display: none;">
+                        <img id="backPreviewImg" src="" alt="Aadhaar Back">
+                        <div class="file-info">
+                            <h4 id="backFileName"></h4>
+                            <p id="backFileSize"></p>
+                        </div>
+                        <button type="button" class="file-remove" onclick="removeFile('back')">&times;</button>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 2rem; text-align: center;">
+                <div
+                    style="display: inline-flex; align-items: center; gap: 1rem; background: #f0f9ff; padding: 1.5rem; border-radius: 12px; border: 2px solid #dbeafe;">
+                    <i class="fas fa-info-circle" style="font-size: 1.5rem; color: var(--primary-color);"></i>
+                    <div style="text-align: left;">
+                        <h4 style="color: var(--primary-color); margin-bottom: 0.5rem; font-size: 1rem;">Document
+                            Guidelines</h4>
+                        <ul style="color: #6b7280; padding-left: 1.5rem; margin: 0; font-size: 0.9rem;">
+                            <li>Upload clear, readable images of Aadhaar card</li>
+                            <li>Maximum file size: 2MB per file</li>
+                            <li>Accepted formats: JPG, JPEG, PNG</li>
+                            <li>Ensure all details are visible and not blurred</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 5: Review & Submit -->
+        <div class="form-step" id="step5Content">
+            <div class="step-header">
+                <h3>Review & Submit</h3>
+                <p>Review all information before submitting</p>
+            </div>
+
+            <div class="summary-section">
+                <div class="summary-grid">
+                    <div class="summary-category">
+                        <h4><i class="fas fa-user-circle"></i> Personal Information</h4>
+                        <div class="summary-item">
+                            <div class="summary-label">Full Name</div>
+                            <div class="summary-value" id="summary_name"></div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-label">Age & Gender</div>
+                            <div class="summary-value" id="summary_age_gender"></div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-label">Contact Information</div>
+                            <div class="summary-value" id="summary_contact"></div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-label">Address</div>
+                            <div class="summary-value" id="summary_address"></div>
+                        </div>
+                    </div>
+
+                    <div class="summary-category">
+                        <h4><i class="fas fa-graduation-cap"></i> Education & Experience</h4>
+                        <div class="summary-item">
+                            <div class="summary-label">Qualification</div>
+                            <div class="summary-value" id="summary_qualification"></div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-label">Graduation Subject</div>
+                            <div class="summary-value" id="summary_graduation"></div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-label">Experience</div>
+                            <div class="summary-value" id="summary_experience"></div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-label">Education</div>
+                            <div class="summary-value" id="summary_education"></div>
+                        </div>
+                    </div>
+
+                    <div class="summary-category">
+                        <h4><i class="fas fa-chalkboard-teacher"></i> Teaching Details</h4>
+                        <div class="summary-item">
+                            <div class="summary-label">Teaching Area</div>
+                            <div class="summary-value" id="summary_teaching_area"></div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-label">Board</div>
+                            <div class="summary-value" id="summary_board"></div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-label">Subjects</div>
+                            <div class="summary-value" id="summary_subjects"></div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-label">Classes</div>
+                            <div class="summary-value" id="summary_classes"></div>
+                        </div>
+                    </div>
+
+                    <div class="summary-category">
+                        <h4><i class="fas fa-map-marker-alt"></i> Areas & Documents</h4>
+                        <div class="summary-item">
+                            <div class="summary-label">Teaching Areas</div>
+                            <div class="summary-tags" id="summary_areas"></div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-label">Aadhaar Documents</div>
+                            <div class="summary-value" id="summary_documents"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <i class="fas fa-exclamation-triangle"></i>
+                <div>
+                    <h4>Before You Submit</h4>
+                    <p>Please review all information carefully. Once submitted, the teacher record will be added to the
+                        system and will be visible in search results. Make sure all details are accurate and documents
+                        are properly uploaded.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Navigation -->
+        <div class="form-navigation">
+            <button type="button" class="btn-step btn-step-prev" id="prevBtn" onclick="prevStep()">
+                <i class="fas fa-arrow-left"></i> Previous
+            </button>
+
+            <div class="step-counter">
+                Step <span id="currentStep">1</span> of 5
+            </div>
+
+            <button type="button" class="btn-step btn-step-next" id="nextBtn" onclick="nextStep()">
+                Next <i class="fas fa-arrow-right"></i>
+            </button>
+
+            <button type="submit" class="btn-step btn-step-submit" id="submitBtn" style="display: none;">
+                <i class="fas fa-paper-plane"></i> Submit Teacher
+            </button>
+        </div>
+    </form>
+</div>
+
+<script>
+    // Multi-step form functionality
+    let currentStep = 1;
+    const totalSteps = 5;
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+        updateProgressBar();
+        setupFileUploads();
+        updateSelectedSubjects();
+        updateSelectedClasses();
+        updateAreasInput(); // Initialize areas input
+    });
+
+    function updateProgressBar() {
+        const progressBar = document.getElementById('progressBar');
+        const progressPercentage = ((currentStep - 1) / (totalSteps - 1)) * 100;
+        progressBar.style.width = `${progressPercentage}%`;
+
+        // Update step indicators
+        for (let i = 1; i <= totalSteps; i++) {
+            const stepElement = document.getElementById(`step${i}`);
+            const stepContent = document.getElementById(`step${i}Content`);
+
+            if (i < currentStep) {
+                stepElement.classList.remove('active');
+                stepElement.classList.add('completed');
+                if (stepContent) stepContent.classList.remove('active');
+            } else if (i === currentStep) {
+                stepElement.classList.add('active');
+                stepElement.classList.remove('completed');
+                if (stepContent) stepContent.classList.add('active');
+            } else {
+                stepElement.classList.remove('active', 'completed');
+                if (stepContent) stepContent.classList.remove('active');
+            }
+        }
+
+        // Update navigation buttons
+        document.getElementById('prevBtn').style.display = currentStep === 1 ? 'none' : 'flex';
+        document.getElementById('nextBtn').style.display = currentStep === totalSteps ? 'none' : 'flex';
+        document.getElementById('submitBtn').style.display = currentStep === totalSteps ? 'flex' : 'none';
+        document.getElementById('currentStep').textContent = currentStep;
+    }
+
+    function validateStep(step) {
+        let isValid = true;
+        const errors = {};
+
+        switch (step) {
+            case 1:
+                const name = document.getElementById('full_name').value.trim();
+                const age = document.getElementById('age').value;
+                const gender = document.getElementById('gender').value;
+                const phone = document.getElementById('phone').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const address = document.getElementById('address').value.trim();
+
+                if (!name) {
+                    errors.full_name = 'Full name is required';
+                    isValid = false;
+                }
+
+                if (!age || age < 18 || age > 80) {
+                    errors.age = 'Please enter a valid age (18-80)';
+                    isValid = false;
+                }
+
+                if (!gender) {
+                    errors.gender = 'Please select gender';
+                    isValid = false;
+                }
+
+                if (!phone || !/^[\+]?[1-9][\d]{0,15}$/.test(phone.replace(/[\s\-\(\)]/g, ''))) {
+                    errors.phone = 'Please enter a valid phone number';
+                    isValid = false;
+                }
+
+                if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                    errors.email = 'Please enter a valid email address';
+                    isValid = false;
+                }
+
+                if (!address || address.length < 10) {
+                    errors.address = 'Please enter a complete address';
+                    isValid = false;
+                }
+                break;
+
+            case 2:
+                const experience = document.getElementById('experience_years').value;
+                if (!experience || experience < 0 || experience > 50) {
+                    errors.experience = 'Please enter valid experience (0-50 years)';
+                    isValid = false;
+                }
+                break;
+
+            case 3:
+                const teachingArea = document.getElementById('preferred_teaching_area').value;
+                const board = document.getElementById('preferred_board').value;
+                const subjects = getSelectedSubjects();
+                const classes = getSelectedClasses();
+                const areas = getSelectedAreas();
+
+                if (!teachingArea) {
+                    errors.teaching_area = 'Please select teaching area';
+                    isValid = false;
+                }
+
+                if (!board) {
+                    errors.board = 'Please select preferred board';
+                    isValid = false;
+                }
+
+                if (subjects.length === 0) {
+                    errors.subjects = 'Please select at least one subject';
+                    isValid = false;
+                }
+
+                if (classes.length === 0) {
+                    errors.classes = 'Please select at least one class';
+                    isValid = false;
+                }
+
+                if (areas.length === 0) {
+                    errors.areas = 'Please select at least one teaching area';
+                    isValid = false;
+                }
+                break;
+        }
+
+        // Display errors
+        Object.keys(errors).forEach(field => {
+            const errorElement = document.getElementById(`${field}_error`);
+            if (errorElement) {
+                errorElement.innerHTML = `<i class="fas fa-exclamation-circle"></i> ${errors[field]}`;
+                const input = document.getElementById(field);
+                if (input) input.classList.add('error');
+            }
+        });
+
+        // Clear previous errors
+        const allErrors = document.querySelectorAll('.form-error');
+        allErrors.forEach(el => {
+            const field = el.id.replace('_error', '');
+            if (!errors[field]) {
+                el.innerHTML = '';
+                const input = document.getElementById(field);
+                if (input) input.classList.remove('error');
+            }
+        });
+
+        return isValid;
+    }
+
+    function nextStep() {
+        if (validateStep(currentStep)) {
+            currentStep++;
+            updateProgressBar();
+            if (currentStep === totalSteps) {
+                updateSummary();
+            }
+        }
+    }
+
+    function prevStep() {
+        currentStep--;
+        updateProgressBar();
+    }
+
+    // Subjects dropdown
+    function toggleSubjectsDropdown() {
+        const dropdown = document.getElementById('subjectsDropdown');
+        dropdown.classList.toggle('show');
+        const toggleBtn = dropdown.previousElementSibling;
+        toggleBtn.classList.toggle('active');
+    }
+
+    function filterSubjects(searchTerm) {
+        const options = document.querySelectorAll('#subjectsOptions .checkbox-option');
+        const term = searchTerm.toLowerCase();
+
+        options.forEach(option => {
+            const text = option.textContent.toLowerCase();
+            option.style.display = text.includes(term) ? 'flex' : 'none';
+        });
+    }
+
+    function getSelectedSubjects() {
+        const checkboxes = document.querySelectorAll('#subjectsOptions input[name="subjects"]:checked');
+        return Array.from(checkboxes).map(cb => cb.value);
+    }
+
+    function updateSelectedSubjects() {
+        const subjects = getSelectedSubjects();
+        document.getElementById('subjects_taught').value = subjects.join(', ');
+        
+        const container = document.getElementById('selectedSubjects');
+        container.innerHTML = '';
+        subjects.forEach(subject => {
+            const item = document.createElement('div');
+            item.className = 'selected-item';
+            item.innerHTML = `
+                ${subject}
+                <button type="button" class="selected-item-remove" onclick="unselectSubject('${subject}')">&times;</button>
+            `;
+            container.appendChild(item);
+        });
+    }
+
+    function unselectSubject(subject) {
+        const checkbox = document.querySelector(`#subjectsOptions input[value="${subject}"]`);
+        if (checkbox) {
+            checkbox.checked = false;
+            updateSelectedSubjects();
+        }
+    }
+
+    // Classes dropdown
+    function toggleClassesDropdown() {
+        const dropdown = document.getElementById('classesDropdown');
+        dropdown.classList.toggle('show');
+        const toggleBtn = dropdown.previousElementSibling;
+        toggleBtn.classList.toggle('active');
+    }
+
+    function getSelectedClasses() {
+        const checkboxes = document.querySelectorAll('#classesOptions input[name="classes"]:checked');
+        return Array.from(checkboxes).map(cb => cb.value);
+    }
+
+    function updateSelectedClasses() {
+        const classes = getSelectedClasses();
+        document.getElementById('preferred_classes').value = classes.join(', ');
+        
+        const container = document.getElementById('selectedClasses');
+        container.innerHTML = '';
+        classes.forEach(cls => {
+            const item = document.createElement('div');
+            item.className = 'selected-item';
+            item.innerHTML = `
+                ${cls}
+                <button type="button" class="selected-item-remove" onclick="unselectClass('${cls}')">&times;</button>
+            `;
+            container.appendChild(item);
+        });
+    }
+
+    function unselectClass(cls) {
+        const checkbox = document.querySelector(`#classesOptions input[value="${cls}"]`);
+        if (checkbox) {
+            checkbox.checked = false;
+            updateSelectedClasses();
+        }
+    }
+
+    // Areas checkboxes
+    function getSelectedAreas() {
+        const checkboxes = document.querySelectorAll('#areasContainer input[name="areas"]:checked');
+        return Array.from(checkboxes).map(cb => cb.value);
+    }
+
+    function updateAreasInput() {
+        const areas = getSelectedAreas();
+        document.getElementById('areas').value = areas.join(', ');
+
+        // Update selected items display
+        const container = document.getElementById('selectedAreas');
+        if (!container) return;
+
+        container.innerHTML = '';
+        areas.forEach(area => {
+            const item = document.createElement('div');
+            item.className = 'selected-item';
+            item.innerHTML = `
+                ${area}
+                <button type="button" class="selected-item-remove" onclick="unselectArea('${area}')">&times;</button>
+            `;
+            container.appendChild(item);
+        });
+
+        // Update checkbox labels
+        const checkboxes = document.querySelectorAll('#areasContainer input[name="areas"]');
+        checkboxes.forEach(checkbox => {
+            const label = checkbox.closest('.area-checkbox');
+            if (checkbox.checked) {
+                label.classList.add('selected');
+            } else {
+                label.classList.remove('selected');
+            }
+        });
+    }
+
+    function unselectArea(area) {
+        const checkbox = document.querySelector(`#areasContainer input[value="${area}"]`);
+        if (checkbox) {
+            checkbox.checked = false;
+            updateAreasInput();
+        }
+    }
+
+    // Experience slider
+    function updateExperienceValue(value) {
+        document.getElementById('experience_years').value = value;
+    }
+
+    // File upload
+    function setupFileUploads() {
+        ['front', 'back'].forEach(type => {
+            const uploadZone = document.getElementById(`${type}Upload`);
+            const fileInput = document.getElementById(`aadhaar_${type}`);
+
+            uploadZone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadZone.classList.add('drag-over');
+            });
+
+            uploadZone.addEventListener('dragleave', () => {
+                uploadZone.classList.remove('drag-over');
+            });
+
+            uploadZone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadZone.classList.remove('drag-over');
+                if (e.dataTransfer.files.length) {
+                    handleFileSelect(type, e.dataTransfer.files[0]);
+                    fileInput.files = e.dataTransfer.files;
+                }
+            });
+        });
+    }
+
+    function handleFileSelect(type, file) {
+        if (!file) return;
+
+        // Validate file
+        const validTypes = ['image/jpeg', 'image/jpg', 'image/png'];
+        const maxSize = 2 * 1024 * 1024; // 2MB
+
+        if (!validTypes.includes(file.type)) {
+            alert('Please upload only JPG or PNG files');
+            return;
+        }
+
+        if (file.size > maxSize) {
+            alert('File size must be less than 2MB');
+            return;
+        }
+
+        // Update preview
+        const preview = document.getElementById(`${type}Preview`);
+        const previewImg = document.getElementById(`${type}PreviewImg`);
+        const fileName = document.getElementById(`${type}FileName`);
+        const fileSize = document.getElementById(`${type}FileSize`);
+
+        fileName.textContent = file.name;
+        fileSize.textContent = formatFileSize(file.size);
+
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            previewImg.src = e.target.result;
+            preview.style.display = 'flex';
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function removeFile(type) {
+        const fileInput = document.getElementById(`aadhaar_${type}`);
+        const preview = document.getElementById(`${type}Preview`);
+
+        fileInput.value = '';
+        preview.style.display = 'none';
+    }
+
+    function formatFileSize(bytes) {
+        if (bytes === 0) return '0 Bytes';
+        const k = 1024;
+        const sizes = ['Bytes', 'KB', 'MB'];
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    }
+
+    // Update summary
+    function updateSummary() {
+        // Personal Info
+        document.getElementById('summary_name').textContent = document.getElementById('full_name').value;
+        document.getElementById('summary_age_gender').textContent =
+            `${document.getElementById('age').value} years, ${document.getElementById('gender').value}`;
+        document.getElementById('summary_contact').textContent =
+            `${document.getElementById('phone').value} | ${document.getElementById('email').value}`;
+        document.getElementById('summary_address').textContent = document.getElementById('address').value;
+
+        // Education
+        document.getElementById('summary_qualification').textContent =
+            document.getElementById('qualification').value || 'Not specified';
+        document.getElementById('summary_graduation').textContent =
+            document.getElementById('graduation_subject').value || 'Not specified';
+        document.getElementById('summary_experience').textContent =
+            `${document.getElementById('experience_years').value} years`;
+        document.getElementById('summary_education').textContent =
+            `${document.getElementById('school').value || 'Not specified'} / ${document.getElementById('college').value || 'Not specified'}`;
+
+        // Teaching
+        document.getElementById('summary_teaching_area').textContent =
+            document.getElementById('preferred_teaching_area').value;
+        document.getElementById('summary_board').textContent =
+            document.getElementById('preferred_board').value;
+        document.getElementById('summary_subjects').textContent =
+            getSelectedSubjects().join(', ');
+        document.getElementById('summary_classes').textContent =
+            getSelectedClasses().join(', ');
+
+        // Areas
+        const areasContainer = document.getElementById('summary_areas');
+        areasContainer.innerHTML = '';
+        getSelectedAreas().forEach(area => {
+            const tag = document.createElement('span');
+            tag.className = 'summary-tag';
+            tag.textContent = area;
+            areasContainer.appendChild(tag);
+        });
+
+        // Documents
+        const frontFile = document.getElementById('aadhaar_front').files[0];
+        const backFile = document.getElementById('aadhaar_back').files[0];
+        
+        let docsText = '';
+        if (frontFile && backFile) {
+            docsText = `Front: ${frontFile.name}, Back: ${backFile.name}`;
+        } else if (frontFile) {
+            docsText = `Front: ${frontFile.name} (Back not uploaded)`;
+        } else if (backFile) {
+            docsText = `Back: ${backFile.name} (Front not uploaded)`;
+        } else {
+            docsText = 'No documents uploaded';
+        }
+        document.getElementById('summary_documents').textContent = docsText;
+    }
+
+    // Add event listeners for checkbox changes
+    document.addEventListener('change', (e) => {
+        if (e.target.name === 'subjects') {
+            updateSelectedSubjects();
+        }
+        if (e.target.name === 'classes') {
+            updateSelectedClasses();
+        }
+    });
+
+    // Close dropdowns when clicking outside
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.checkbox-dropdown')) {
+            document.querySelectorAll('.checkbox-dropdown-menu').forEach(menu => {
+                menu.classList.remove('show');
+            });
+            document.querySelectorAll('.checkbox-dropdown-toggle').forEach(btn => {
+                btn.classList.remove('active');
+            });
+        }
+    });
+</script>
+
+<style>
+    .required {
+        color: #ef4444;
+    }
+
+    .checkbox-dropdown {
+        position: relative;
+    }
+
+    .checkbox-dropdown-toggle {
+        width: 100%;
+        padding: 1rem 1.25rem;
+        border: 2px solid #e5e7eb;
+        border-radius: 12px;
+        background: white;
+        text-align: left;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 1rem;
+        color: #1f2937;
+        transition: var(--transition-smooth);
+        font-weight: 500;
+    }
+
+    .checkbox-dropdown-toggle:hover {
+        border-color: #d1d5db;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .checkbox-dropdown-toggle:after {
+        content: '▼';
+        font-size: 0.8rem;
+        transition: transform 0.3s;
+        color: #6b7280;
+    }
+
+    .checkbox-dropdown-toggle.active {
+        border-color: #667eea;
+        box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+    }
+
+    .checkbox-dropdown-toggle.active:after {
+        transform: rotate(180deg);
+    }
+
+    .checkbox-dropdown-menu {
+        position: absolute;
+        top: calc(100% + 0.5rem);
+        left: 0;
+        right: 0;
+        background: white;
+        border: 2px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 1rem;
+        max-height: 300px;
+        overflow-y: auto;
+        display: none;
+        z-index: 1000;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        animation: slideDown 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    @keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .checkbox-dropdown-menu.show {
+        display: block;
+    }
+
+    .checkbox-search {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        margin-bottom: 1rem;
+        border: 2px solid #e5e7eb;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        transition: var(--transition-smooth);
+    }
+
+    .checkbox-search:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .checkbox-option {
+        display: flex;
+        align-items: center;
+        padding: 0.75rem;
+        cursor: pointer;
+        border-radius: 8px;
+        transition: var(--transition-smooth);
+    }
+
+    .checkbox-option:hover {
+        background: #f8fafc;
+    }
+
+    .checkbox-option input {
+        margin-right: 0.75rem;
+        width: 1.2rem;
+        height: 1.2rem;
+        accent-color: #667eea;
+    }
+
+    .selected-items {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 1rem;
+    }
+
+    .selected-item {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        animation: popIn 0.3s ease;
+    }
+
+    @keyframes popIn {
+        from {
+            opacity: 0;
+            transform: scale(0.8);
+        }
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    .selected-item-remove {
+        background: rgba(255, 255, 255, 0.2);
+        border: none;
+        color: white;
+        cursor: pointer;
+        font-size: 1rem;
+        line-height: 1;
+        padding: 0.25rem 0.5rem;
+        border-radius: 50%;
+        transition: var(--transition-smooth);
+    }
+
+    .selected-item-remove:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: rotate(90deg);
+    }
+</style>
+{% endblock %}

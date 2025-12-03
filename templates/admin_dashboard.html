@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+    <h2 style="margin-bottom: 2rem;">Admin Dashboard</h2>
+    
+    <div class="stats-grid">
+        <div class="card stat-card">
+            <div class="stat-number">{{ total_teachers }}</div>
+            <div class="stat-label">Total Teachers</div>
+        </div>
+        
+        <div class="card stat-card">
+            <div class="stat-number">0</div>
+            <div class="stat-label">Today's Additions</div>
+        </div>
+        
+        <div class="card stat-card">
+            <div class="stat-number">100%</div>
+            <div class="stat-label">Verified Profiles</div>
+        </div>
+    </div>
+    
+    <div class="admin-actions">
+        <a href="{{ url_for('add_teacher') }}" class="card" style="text-decoration: none; text-align: center;">
+            <i class="fas fa-user-plus" style="font-size: 2rem; color: var(--primary-color); margin-bottom: 1rem;"></i>
+            <h3>Add Single Teacher</h3>
+            <p>Add a teacher manually with detailed information</p>
+        </a>
+        
+        <a href="{{ url_for('bulk_upload') }}" class="card" style="text-decoration: none; text-align: center;">
+            <i class="fas fa-file-upload" style="font-size: 2rem; color: var(--primary-color); margin-bottom: 1rem;"></i>
+            <h3>Bulk Upload</h3>
+            <p>Upload multiple teachers via CSV/Excel file</p>
+        </a>
+        
+        <a href="{{ url_for('download_template') }}" class="card" style="text-decoration: none; text-align: center;">
+            <i class="fas fa-download" style="font-size: 2rem; color: var(--primary-color); margin-bottom: 1rem;"></i>
+            <h3>Download Template</h3>
+            <p>Get the template for bulk upload</p>
+        </a>
+        
+        <a href="{{ url_for('search_teachers') }}" class="card" style="text-decoration: none; text-align: center;">
+            <i class="fas fa-search" style="font-size: 2rem; color: var(--primary-color); margin-bottom: 1rem;"></i>
+            <h3>View Teachers</h3>
+            <p>Browse and search all teachers</p>
+        </a>
+    </div>
+{% endblock %}

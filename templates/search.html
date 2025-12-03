@@ -1,0 +1,559 @@
+{% extends "base.html" %}
+
+{% block title %}Find Teachers in Kolkata | Search Qualified Educators{% endblock %}
+
+{% block content %}
+<div class="search-container">
+    <!-- Search Header -->
+    <div class="search-header">
+        <h1>Find Your Perfect Teacher in Kolkata</h1>
+        <p>Search from hundreds of qualified, experienced teachers across all subjects and areas</p>
+    </div>
+    
+    <!-- Search Filters -->
+    <div class="search-filters">
+        <form method="POST" action="{{ url_for('search_teachers') }}" id="searchForm">
+            <div class="filter-grid">
+                <!-- Areas Filter -->
+                <div class="filter-group">
+                    <div class="filter-title">
+                        <i class="fas fa-map-marker-alt"></i>
+                        Teaching Areas
+                    </div>
+                    <div class="checkbox-dropdown" id="areasDropdown">
+                        <button type="button" class="checkbox-dropdown-toggle" onclick="toggleDropdown('areasDropdown')">
+                            Select Areas
+                        </button>
+                        <div class="checkbox-dropdown-menu">
+                            <input type="text" class="checkbox-search" placeholder="Search areas..." 
+                                   onkeyup="filterOptions('areasSearch', 'areasOptions')">
+                            <div id="areasOptions">
+                                {% for area in areas %}
+                                <label class="checkbox-option">
+                                    <input type="checkbox" name="areas" value="{{ area }}">
+                                    {{ area }}
+                                </label>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="selected-items" id="selectedAreas"></div>
+                    </div>
+                    <span class="filter-hint">Select one or more areas where you need teaching</span>
+                </div>
+                
+                <!-- Subjects Filter -->
+                <div class="filter-group">
+                    <div class="filter-title">
+                        <i class="fas fa-book"></i>
+                        Subjects
+                    </div>
+                    <div class="checkbox-dropdown" id="subjectsDropdown">
+                        <button type="button" class="checkbox-dropdown-toggle" onclick="toggleDropdown('subjectsDropdown')">
+                            Select Subjects
+                        </button>
+                        <div class="checkbox-dropdown-menu">
+                            <input type="text" class="checkbox-search" placeholder="Search subjects..." 
+                                   onkeyup="filterOptions('subjectsSearch', 'subjectsOptions')">
+                            <div id="subjectsOptions">
+                                {% for subject in subjects %}
+                                <label class="checkbox-option">
+                                    <input type="checkbox" name="subjects" value="{{ subject }}">
+                                    {{ subject }}
+                                </label>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="selected-items" id="selectedSubjects"></div>
+                    </div>
+                    <span class="filter-hint">Choose subjects you want to learn</span>
+                </div>
+                
+                <!-- Board Filter -->
+                <div class="filter-group">
+                    <div class="filter-title">
+                        <i class="fas fa-university"></i>
+                        Education Board
+                    </div>
+                    <div class="checkbox-dropdown" id="boardDropdown">
+                        <button type="button" class="checkbox-dropdown-toggle" onclick="toggleDropdown('boardDropdown')">
+                            Select Board
+                        </button>
+                        <div class="checkbox-dropdown-menu">
+                            <div id="boardOptions">
+                                {% for board in boards %}
+                                <label class="checkbox-option">
+                                    <input type="checkbox" name="board" value="{{ board }}">
+                                    {{ board }}
+                                </label>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="selected-items" id="selectedBoard"></div>
+                    </div>
+                    <span class="filter-hint">Preferred educational board</span>
+                </div>
+                
+                <!-- Classes Filter -->
+                <div class="filter-group">
+                    <div class="filter-title">
+                        <i class="fas fa-graduation-cap"></i>
+                        Classes
+                    </div>
+                    <div class="checkbox-dropdown" id="classesDropdown">
+                        <button type="button" class="checkbox-dropdown-toggle" onclick="toggleDropdown('classesDropdown')">
+                            Select Classes
+                        </button>
+                        <div class="checkbox-dropdown-menu">
+                            <input type="text" class="checkbox-search" placeholder="Search classes..." 
+                                   onkeyup="filterOptions('classesSearch', 'classesOptions')">
+                            <div id="classesOptions">
+                                {% for class in classes %}
+                                <label class="checkbox-option">
+                                    <input type="checkbox" name="classes" value="{{ class }}">
+                                    {{ class }}
+                                </label>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="selected-items" id="selectedClasses"></div>
+                    </div>
+                    <span class="filter-hint">Select class levels needed</span>
+                </div>
+                
+                <!-- Experience Filter -->
+                <div class="filter-group">
+                    <div class="filter-title">
+                        <i class="fas fa-chart-line"></i>
+                        Teaching Experience
+                    </div>
+                    <div class="experience-slider-container">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span>Minimum Experience</span>
+                            <span id="experienceValue">3 years</span>
+                        </div>
+                        <input type="range" id="experienceSlider" name="min_experience" 
+                               min="0" max="30" value="3" class="form-control"
+                               oninput="updateExperienceValue(this.value)">
+                        <div style="display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--gray-color);">
+                            <span>0 years</span>
+                            <span>30+ years</span>
+                        </div>
+                    </div>
+                    <span class="filter-hint">Adjust for minimum teaching experience</span>
+                </div>
+                
+                <!-- Qualification Filter -->
+                <div class="filter-group">
+                    <div class="filter-title">
+                        <i class="fas fa-user-graduate"></i>
+                        Qualification
+                    </div>
+                    <div class="checkbox-dropdown" id="qualificationDropdown">
+                        <button type="button" class="checkbox-dropdown-toggle" onclick="toggleDropdown('qualificationDropdown')">
+                            Select Qualification
+                        </button>
+                        <div class="checkbox-dropdown-menu">
+                            <input type="text" class="checkbox-search" placeholder="Search qualifications..." 
+                                   onkeyup="filterOptions('qualificationSearch', 'qualificationOptions')">
+                            <div id="qualificationOptions">
+                                {% for qualification in qualifications %}
+                                <label class="checkbox-option">
+                                    <input type="checkbox" name="qualification" value="{{ qualification }}">
+                                    {{ qualification }}
+                                </label>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="selected-items" id="selectedQualification"></div>
+                    </div>
+                    <span class="filter-hint">Minimum qualification level</span>
+                </div>
+            </div>
+            
+            <!-- Search Actions -->
+            <div class="search-actions">
+                <button type="submit" class="btn search-btn search-btn-primary">
+                    <i class="fas fa-search"></i>
+                    Search Teachers
+                </button>
+                <button type="button" class="btn search-btn search-btn-secondary" onclick="clearAllFilters()">
+                    <i class="fas fa-undo"></i>
+                    Clear All Filters
+                </button>
+            </div>
+        </form>
+    </div>
+    
+    <!-- Search Results -->
+    {% if search_results %}
+    <div class="results-section">
+        <div class="results-header">
+            <div class="results-count">
+                Found <span>{{ teachers|length }}</span> teachers matching your criteria
+            </div>
+            <div class="sort-controls">
+                <label>Sort by:</label>
+                <select class="sort-select" onchange="sortTeachers(this.value)">
+                    <option value="experience">Experience (High to Low)</option>
+                    <option value="name">Name (A to Z)</option>
+                    <option value="rating">Rating (High to Low)</option>
+                </select>
+            </div>
+        </div>
+        
+        {% if teachers %}
+        <div class="card-grid" id="teachersContainer">
+            {% for teacher in teachers %}
+            <div class="teacher-card-enhanced" data-experience="{{ teacher.experience_years }}" 
+                 data-name="{{ teacher.full_name }}">
+                <div class="teacher-header-enhanced">
+                    <div class="teacher-avatar">
+                        {{ teacher.full_name[0:1] }}{{ teacher.full_name.split(' ')[-1][0:1] if teacher.full_name.split(' ') | length > 1 else '' }}
+                    </div>
+                    <div class="teacher-info-main">
+                        <div class="teacher-name">{{ teacher.full_name }}</div>
+                        <div class="teacher-title">{{ teacher.qualification }}</div>
+                        <div class="teacher-rating">
+                            <div class="rating-stars">
+                                {% for i in range(5) %}
+                                <i class="fas fa-star{% if i < 4 %} active{% endif %}"></i>
+                                {% endfor %}
+                            </div>
+                            <span class="rating-text">4.2 (12 reviews)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="teacher-body">
+                    <div class="info-grid">
+                        <div class="info-item-enhanced">
+                            <div class="info-icon">
+                                <i class="fas fa-briefcase"></i>
+                            </div>
+                            <div class="info-content">
+                                <div class="info-label">Experience</div>
+                                <div class="info-value">{{ teacher.experience_years }} years</div>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item-enhanced">
+                            <div class="info-icon">
+                                <i class="fas fa-university"></i>
+                            </div>
+                            <div class="info-content">
+                                <div class="info-label">Board</div>
+                                <div class="info-value">{{ teacher.preferred_board }}</div>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item-enhanced">
+                            <div class="info-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="info-content">
+                                <div class="info-label">Areas</div>
+                                <div class="info-value">{{ teacher.areas or 'Not specified' }}</div>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item-enhanced">
+                            <div class="info-icon">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <div class="info-content">
+                                <div class="info-label">Subjects</div>
+                                <div class="info-value">{{ teacher.subjects_taught or 'Not specified' }}</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item-enhanced">
+                        <div class="info-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="info-content">
+                            <div class="info-label">Classes</div>
+                            <div class="info-value">{{ teacher.preferred_classes or 'Not specified' }}</div>
+                        </div>
+                    </div>
+                    
+                    <div class="tags-enhanced">
+                        <span class="tag-enhanced">{{ teacher.gender }}</span>
+                        <span class="tag-enhanced">{{ teacher.age }} years</span>
+                        {% if teacher.teachers_board %}
+                        <span class="tag-enhanced">{{ teacher.teachers_board }}</span>
+                        {% endif %}
+                        <span class="tag-enhanced">{{ teacher.experience_years }}+ years exp</span>
+                    </div>
+                </div>
+                
+                <div class="teacher-footer">
+                    <div>
+                        <div class="info-label">Contact</div>
+                        <div class="info-value">{{ teacher.phone }}</div>
+                    </div>
+                    <button class="contact-btn" onclick="showContactInfo('{{ teacher.phone }}', '{{ teacher.email }}')">
+                        <i class="fas fa-phone"></i> Contact Now
+                    </button>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="no-results">
+            <div class="no-results-icon">
+                <i class="fas fa-search"></i>
+            </div>
+            <h3>No teachers found</h3>
+            <p>We couldn't find any teachers matching your search criteria. Try adjusting your filters or search with fewer restrictions.</p>
+            <button class="btn search-btn search-btn-secondary" onclick="clearAllFilters()">
+                <i class="fas fa-filter"></i> Clear All Filters
+            </button>
+        </div>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+
+<!-- Contact Modal -->
+<div id="contactModal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <h3>Contact Information</h3>
+        <div class="contact-info">
+            <div class="contact-item">
+                <i class="fas fa-phone"></i>
+                <span id="contactPhone"></span>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <span id="contactEmail"></span>
+            </div>
+        </div>
+        <div class="modal-actions">
+            <button class="btn search-btn-secondary" onclick="closeModal()">Close</button>
+            <button class="btn search-btn-primary">
+                <i class="fas fa-whatsapp"></i> WhatsApp
+            </button>
+        </div>
+    </div>
+</div>
+
+<style>
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+    background: white;
+    margin: 10% auto;
+    padding: 2rem;
+    border-radius: 1rem;
+    width: 90%;
+    max-width: 400px;
+    position: relative;
+}
+
+.close-modal {
+    position: absolute;
+    right: 1.5rem;
+    top: 1rem;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--gray-color);
+}
+
+.contact-info {
+    margin: 1.5rem 0;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: #f8fafc;
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+</style>
+
+<script>
+// Dropdown functionality
+let activeDropdown = null;
+
+function toggleDropdown(dropdownId) {
+    const dropdown = document.getElementById(dropdownId);
+    const menu = dropdown.querySelector('.checkbox-dropdown-menu');
+    const toggle = dropdown.querySelector('.checkbox-dropdown-toggle');
+    
+    if (activeDropdown && activeDropdown !== dropdownId) {
+        closeActiveDropdown();
+    }
+    
+    if (menu.classList.contains('show')) {
+        menu.classList.remove('show');
+        toggle.classList.remove('active');
+        activeDropdown = null;
+    } else {
+        menu.classList.add('show');
+        toggle.classList.add('active');
+        activeDropdown = dropdownId;
+    }
+}
+
+function closeActiveDropdown() {
+    if (activeDropdown) {
+        const dropdown = document.getElementById(activeDropdown);
+        const menu = dropdown.querySelector('.checkbox-dropdown-menu');
+        const toggle = dropdown.querySelector('.checkbox-dropdown-toggle');
+        
+        menu.classList.remove('show');
+        toggle.classList.remove('active');
+        activeDropdown = null;
+    }
+}
+
+// Filter options in dropdown
+function filterOptions(searchInputId, optionsContainerId) {
+    const searchTerm = event.target.value.toLowerCase();
+    const options = document.getElementById(optionsContainerId).getElementsByTagName('label');
+    
+    for (let option of options) {
+        const text = option.textContent.toLowerCase();
+        option.style.display = text.includes(searchTerm) ? 'flex' : 'none';
+    }
+}
+
+// Update selected items display
+function updateSelectedItems(checkboxName, containerId) {
+    const checkboxes = document.querySelectorAll(`input[name="${checkboxName}"]:checked`);
+    const container = document.getElementById(containerId);
+    
+    container.innerHTML = '';
+    checkboxes.forEach(checkbox => {
+        const item = document.createElement('div');
+        item.className = 'selected-item';
+        item.innerHTML = `
+            ${checkbox.value}
+            <button type="button" class="selected-item-remove" onclick="uncheckItem('${checkboxName}', '${checkbox.value}')">&times;</button>
+        `;
+        container.appendChild(item);
+    });
+    
+    // Update dropdown toggle text
+    const dropdown = container.closest('.checkbox-dropdown');
+    const toggle = dropdown.querySelector('.checkbox-dropdown-toggle');
+    const count = checkboxes.length;
+    toggle.textContent = count > 0 ? `${count} selected` : 'Select';
+}
+
+function uncheckItem(name, value) {
+    const checkbox = document.querySelector(`input[name="${name}"][value="${value}"]`);
+    if (checkbox) {
+        checkbox.checked = false;
+        updateSelectedItems(name, `selected${name.charAt(0).toUpperCase() + name.slice(1)}`);
+    }
+}
+
+// Experience slider
+function updateExperienceValue(value) {
+    document.getElementById('experienceValue').textContent = value + ' years';
+}
+
+// Clear all filters
+function clearAllFilters() {
+    // Uncheck all checkboxes
+    document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+        checkbox.checked = false;
+    });
+    
+    // Reset experience slider
+    const slider = document.getElementById('experienceSlider');
+    slider.value = 3;
+    updateExperienceValue(3);
+    
+    // Clear selected items display
+    document.querySelectorAll('.selected-items').forEach(container => {
+        container.innerHTML = '';
+    });
+    
+    // Reset dropdown toggles
+    document.querySelectorAll('.checkbox-dropdown-toggle').forEach(toggle => {
+        toggle.textContent = 'Select';
+        toggle.classList.remove('active');
+    });
+    
+    // Close all dropdowns
+    document.querySelectorAll('.checkbox-dropdown-menu').forEach(menu => {
+        menu.classList.remove('show');
+    });
+    
+    activeDropdown = null;
+}
+
+// Sort teachers
+function sortTeachers(criteria) {
+    const container = document.getElementById('teachersContainer');
+    const cards = Array.from(container.getElementsByClassName('teacher-card-enhanced'));
+    
+    cards.sort((a, b) => {
+        if (criteria === 'experience') {
+            return parseInt(b.dataset.experience) - parseInt(a.dataset.experience);
+        } else if (criteria === 'name') {
+            return a.dataset.name.localeCompare(b.dataset.name);
+        } else {
+            return 0;
+        }
+    });
+    
+    cards.forEach(card => container.appendChild(card));
+}
+
+// Contact modal
+function showContactInfo(phone, email) {
+    document.getElementById('contactPhone').textContent = phone;
+    document.getElementById('contactEmail').textContent = email;
+    document.getElementById('contactModal').style.display = 'block';
+}
+
+function closeModal() {
+    document.getElementById('contactModal').style.display = 'none';
+}
+
+// Close dropdown when clicking outside
+document.addEventListener('click', (event) => {
+    if (!event.target.closest('.checkbox-dropdown')) {
+        closeActiveDropdown();
+    }
+});
+
+// Initialize selected items on page load
+document.addEventListener('DOMContentLoaded', () => {
+    // Update experience value
+    updateExperienceValue(document.getElementById('experienceSlider').value);
+    
+    // Setup checkbox change listeners
+    document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+        checkbox.addEventListener('change', () => {
+            const name = checkbox.name;
+            const containerId = `selected${name.charAt(0).toUpperCase() + name.slice(1)}`;
+            updateSelectedItems(name, containerId);
+        });
+    });
+});
+</script>
+{% endblock %}
